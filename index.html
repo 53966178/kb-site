@@ -3,7 +3,8 @@
 <head data-page-node-id="mv5kCiH50a3wwvozYr2sKs">
 <meta data-page-node-id="shdbn9W1gmVy8k2vvgRIgP" charset="UTF-8">
 <meta data-page-node-id="NXdkxoBE5FkM6BPwENl1Rr" content="width=device-width, initial-scale=1.0" name="viewport">
-<title data-page-node-id="QzjT40bDtTR5w0BIhpvSnZ" data-pnid-children="gDpZQSjvB2QZdCG5ln7bT2">鸡界四级冲刺营 · 登录 / 注册</title>
+<title data-page-node-id="QzjT40bDtTR5w0BIhpvSnZ" data-pnid-children="gDpZQSjvB2QZdCG5ln7bT2">鸡界四级冲刺营 · 游戏化四级备考</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ccircle cx='32' cy='35' r='18' fill='%23FDE68A'/%3E%3Cpath d='M26 17c2-6 8-6 10 0 3-4 8-2 7 3' fill='%23EF4444'/%3E%3Ccircle cx='26' cy='32' r='2.5' fill='%230F172A'/%3E%3Ccircle cx='38' cy='32' r='2.5' fill='%230F172A'/%3E%3Cpolygon points='32,35 28,40 36,40' fill='%23F97316'/%3E%3C/svg%3E">
 <!--pnid:KoiqMfMoRSsw28Xwmm2qIU--><!-- CloudBase Web SDK -->
 <script data-page-node-id="bXpi6giOpKKDEVKqMwi2s8" src="https://static.cloudbase.net/cloudbase-js-sdk/2.17.3/cloudbase.full.js"></script>
 <style data-page-node-id="6FuEB4AXsMGfHFYOH62Z23" data-pnid-children="54d8WmXUtqGwwb3f91HsOc">
@@ -26,63 +27,235 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    height: 100%;
-    background: #E9EDF3;
+    min-height: 100%;
+    background: var(--page-bg);
     font-family: var(--font);
     -webkit-font-smoothing: antialiased;
+    color: var(--title);
   }
 
   .stage {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    overflow: auto;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(79, 70, 229, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.08), transparent 34%),
+      var(--page-bg);
   }
   .viewport {
     position: relative;
-    width: 1280px;
-    height: 800px;
-    flex: 0 0 auto;
-    background: var(--page-bg);
-    overflow: hidden;
-    transform-origin: center center;
+    width: 100%;
+    max-width: 1180px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
 
   .screen {
-    position: absolute;
-    inset: 0;
+    position: relative;
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     display: none;
     flex-direction: column;
     align-items: center;
-    padding: 32px;
+    padding: 24px 28px 44px;
   }
   .screen.active { display: flex; }
 
   .brand {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
     color: var(--accent);
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     align-self: flex-start;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== Split Hero 登录首屏 ===== */
+  .login-layout {
+    width: 100%;
+    max-width: 1040px;
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) 410px;
+    gap: 36px;
+    align-items: center;
+    padding: 12px 0;
+  }
+  .hero-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-badge {
+    align-self: flex-start;
+    background: var(--icon-bg);
+    color: var(--accent);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hero-headline {
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--title);
+    letter-spacing: -0.5px;
+  }
+  .hero-headline span { color: var(--accent); }
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--subtitle);
+  }
+  .hero-mascot-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .chicken-svg-box {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: chickenBob 2.8s ease-in-out infinite;
+  }
+  @keyframes chickenBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes chickenJump {
+    0% { transform: scale(1) translateY(0); }
+    40% { transform: scale(1.12) translateY(-10px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  .chicken-svg-box.jump { animation: chickenJump .45s ease; }
+  .hero-bubble {
+    font-size: 13px;
+    color: var(--label);
+    line-height: 1.6;
+  }
+  .hero-bubble strong { color: var(--accent); }
+
+  .hero-demo-card {
+    background: #fff;
+    border: 1.5px solid #C7D2FE;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+    user-select: none;
+  }
+  .hero-demo-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .hero-demo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--subtitle);
+    margin-bottom: 6px;
+  }
+  .hero-demo-word { font-size: 22px; font-weight: 800; color: var(--title); }
+  .hero-demo-ph { font-size: 13px; color: var(--accent); margin-left: 8px; font-weight: 600; }
+  .hero-demo-cn { font-size: 14px; color: var(--label); margin-top: 6px; line-height: 1.5; }
+  .hero-demo-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--placeholder);
+  }
+  .hero-demo-next {
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .hero-demo-next:hover { background: var(--icon-bg); }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-pill {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--label);
+  }
+  .hero-evo {
+    font-size: 12px;
+    color: var(--subtitle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
   .card {
-    width: 420px;
+    width: 100%;
+    max-width: 420px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 32px 36px;
+    padding: 28px 32px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
   }
-  .login-card, .register-card { margin-top: 80px; }
+  .login-card { margin-top: 0; }
+  .register-card { margin-top: 36px; }
+  .pw-wrap { position: relative; display: flex; align-items: center; }
+  .pw-wrap .input { width: 100%; padding-right: 42px; }
+  .pw-toggle {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--subtitle);
+    padding: 4px;
+  }
+  .btn-guest {
+    background: #EEF2FF;
+    color: var(--accent);
+    border: 1.5px dashed #A5B4FC;
+    width: 100%;
+  }
+  .btn-guest:hover { background: #E0E7FF; }
+  .site-footer {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 12px;
+    color: var(--placeholder);
+    text-align: center;
+  }
   .title { font-size: 22px; font-weight: 700; color: var(--title); text-align: center; }
   .subtitle { font-size: 13px; color: var(--subtitle); text-align: center; margin-bottom: 12px; }
 
@@ -135,12 +308,13 @@
 
   /* ===== KB 选择页 ===== */
   .kb-userbar {
-    position: absolute;
-    top: 24px;
-    right: 32px;
+    width: 100%;
+    max-width: 860px;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
+    margin-bottom: 12px;
   }
   .kb-username { font-size: 13px; font-weight: 600; color: var(--accent); }
   .kb-logout {
@@ -158,12 +332,31 @@
   }
   .kb-logout:hover { background: rgba(79, 70, 229, 0.05); }
 
-  .kb-title { font-size: 26px; font-weight: 700; color: var(--title); margin-top: 88px; }
-  .kb-subtitle { font-size: 14px; color: var(--subtitle); margin-top: 8px; }
-  .kb-grid { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .kb-row { display: flex; gap: 16px; }
+  .kb-status-banner {
+    width: 100%;
+    max-width: 856px;
+    background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 65%, #FEF3C7 100%);
+    border: 1px solid #C7D2FE;
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .kb-status-left { display: flex; align-items: center; gap: 14px; }
+  .kb-status-title { font-size: 15px; font-weight: 700; color: var(--title); }
+  .kb-status-sub { font-size: 13px; color: var(--subtitle); margin-top: 2px; }
+  .kb-status-right { display: flex; align-items: center; gap: 10px; }
+
+  .kb-title { font-size: 26px; font-weight: 700; color: var(--title); margin-top: 16px; text-align: center; }
+  .kb-subtitle { font-size: 14px; color: var(--subtitle); margin-top: 8px; text-align: center; }
+  .kb-grid { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 856px; }
+  .kb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .kb-card {
-    width: 420px;
+    width: 100%;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 14px;
@@ -194,13 +387,14 @@
   }
   .kb-name { font-size: 16px; font-weight: 700; color: var(--title); }
   .kb-desc { font-size: 13px; color: var(--subtitle); margin-top: 3px; }
-  .kb-hint { margin-top: 26px; font-size: 13px; color: var(--placeholder); }
+  .kb-hint { margin-top: 20px; font-size: 13px; color: var(--placeholder); text-align: center; }
 
   /* ===== 管理员后台 ===== */
   .admin-list {
-    margin-top: 36px;
-    width: 640px;
-    max-height: 380px;
+    margin-top: 28px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 440px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -232,11 +426,12 @@
   .admin-empty { margin-top: 48px; font-size: 14px; color: var(--placeholder); text-align: center; }
 
   /* ===== 工作台通用 ===== */
-  .mystery-screen { overflow-y: auto; padding-bottom: 40px; }
-  .mystery-title { margin-top: 56px; }
+  .mystery-screen { overflow-y: auto; padding-bottom: 48px; }
+  .mystery-title { margin-top: 12px; }
   .mystery-card {
-    margin-top: 20px;
-    width: 720px;
+    margin-top: 18px;
+    width: 100%;
+    max-width: 720px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 14px;
@@ -245,6 +440,25 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+  .chicken-mascot-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 6px 0;
+  }
+  .combo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FEF3C7;
+    color: #B45309;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 8px;
   }
   .mystery-card-title { font-size: 16px; font-weight: 700; color: var(--title); }
   .mystery-skills { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -588,34 +802,159 @@
     box-shadow: 0 10px 30px rgba(15,23,42,0.25);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== 飞升鸡斗台 · 60 秒极速冲刺 ===== */
+  .blitz-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--title);
+  }
+  .blitz-word {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--title);
+    text-align: center;
+    padding: 16px 0 6px;
+  }
+  .blitz-ph {
+    font-size: 13px;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .blitz-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .blitz-opt {
+    padding: 12px 14px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--title);
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all .12s ease;
+    text-align: center;
+  }
+  .blitz-opt:hover { border-color: var(--accent); background: var(--icon-bg); }
+  .blitz-opt.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+  .blitz-opt.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+
+  @media (max-width: 880px) {
+    .screen { padding: 18px 16px 36px; }
+    .login-layout { grid-template-columns: 1fr; gap: 22px; }
+    .hero-headline { font-size: 26px; }
+    .kb-row { grid-template-columns: 1fr; }
+    .blitz-opts { grid-template-columns: 1fr; }
+    .card { padding: 22px 20px; }
+    .modal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body data-page-node-id="fRbc8uLYFR2U8DJMF9ke9d">
 <div data-page-node-id="atRDTAaj5qDuQhh2SbCFME" class="stage">
   <div data-page-node-id="eVIzABNrmUZ2wMWOADSxnG" class="viewport" id="viewport">
 
-    <!--pnid:TAgGwzAPK4e6KkVZrsbkKx--><!-- ① 登录界面 -->
+    <!--pnid:TAgGwzAPK4e6KkVZrsbkKx--><!-- ① 登录界面（Split Hero + 互动试玩） -->
     <section data-page-node-id="gQXaVrFJ5nZD9ml6YcydQz" class="screen login-screen active" id="screen-login">
       <div data-page-node-id="qenz7pZwbTEWQwSPj0qXkW" class="brand"><!--pnid:hGAh9PX6xMxTeiQdXEzF0A-->◆ 鸡界四级冲刺营</div>
-      <div data-page-node-id="1yTyo5naHYvO8DG9HBkdRU" class="card login-card">
-        <div data-page-node-id="0DHV7QHSNGRP27yvSItoIQ" class="title"><!--pnid:Lus5SKlBEWdeoaiRPhRCyU-->登录你的账号</div>
-        <div data-page-node-id="Q7gnUF5lPt3I2xGgqnXf3c" class="subtitle"><!--pnid:yXoQoxisjI0e7SzspTJlvH-->欢迎回来，战鸡已就位，请登录继续冲刺</div>
 
-        <div data-page-node-id="68DQSPJOs6fMftokrZlb7o" class="field-label"><!--pnid:f8aEmjsOHN0Y23lb4iv7Lq-->账号</div>
-        <input data-page-node-id="ougUouPeCi3ihNVLAArCLz" autocomplete="username" class="input" id="login-account" placeholder="请输入账号" type="text">
+      <div class="login-layout">
+        <div class="hero-panel">
+          <div class="hero-badge">⚡ CET-4 游戏化冲刺营 · 3700+ 核心词库</div>
+          <h1 class="hero-headline">把枯燥的四级背词，<br>变成养一只会进化的<span>战鸡</span></h1>
+          <p class="hero-desc">背单词赚鸡腿、投喂升级解锁十阶形态、真题抽卡自动进错题本、语法与作文模板一站备齐。</p>
 
-        <div data-page-node-id="FnWrmqGpkUAJDOD2VOklwL" class="field-label"><!--pnid:bt9ltcIMGoglrw3epPe3sz-->密码</div>
-        <input data-page-node-id="QIiEWXzma3X5xC2IchsPUG" autocomplete="current-password" class="input" id="login-password" placeholder="请输入密码" type="password">
+          <div class="hero-mascot-row">
+            <div class="chicken-svg-box" id="hero-chicken-svg" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="68" rx="18" ry="5" fill="#E2E8F0"/>
+                <path d="M33 17c2-7 8-7 10 0 4-4 9-1 7 5-3 2-12 2-17-5z" fill="#EF4444"/>
+                <circle cx="40" cy="44" r="21" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+                <ellipse cx="26" cy="46" rx="6" ry="9" fill="#FCD34D" transform="rotate(-15 26 46)"/>
+                <ellipse cx="54" cy="46" rx="6" ry="9" fill="#FCD34D" transform="rotate(15 54 46)"/>
+                <circle cx="33" cy="39" r="3" fill="#0F172A"/>
+                <circle cx="47" cy="39" r="3" fill="#0F172A"/>
+                <circle cx="34" cy="38" r="1" fill="#fff"/>
+                <circle cx="48" cy="38" r="1" fill="#fff"/>
+                <polygon points="40,42 35,48 45,48" fill="#F97316"/>
+                <circle cx="28" cy="44" r="3" fill="#FCA5A5" opacity="0.6"/>
+                <circle cx="52" cy="44" r="3" fill="#FCA5A5" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="hero-bubble" id="hero-bubble">
+              <strong>战鸡播报：</strong>「咕咕！点下面卡片先试背 1 个四级词，或者直接点右侧<strong>游客免注册试玩</strong>进营地！」
+            </div>
+          </div>
 
-        <div data-page-node-id="66v6fzkC08YNS0zyExpsLR" class="form-error" id="login-error"></div>
+          <div class="hero-demo-card" id="hero-demo-card" title="点击翻面查看释义">
+            <div class="hero-demo-top">
+              <span>🎴 互动试玩卡 · 点一下翻面</span>
+              <span id="hero-demo-idx">1 / 3</span>
+            </div>
+            <div>
+              <span class="hero-demo-word" id="hero-demo-word">resilient</span>
+              <span class="hero-demo-ph" id="hero-demo-ph">/rɪˈzɪliənt/</span>
+            </div>
+            <div class="hero-demo-cn" id="hero-demo-cn">点击卡片查看四级高频释义与真题例句 →</div>
+            <div class="hero-demo-actions">
+              <span id="hero-demo-tip">艾宾浩斯记忆曲线驱动</span>
+              <button type="button" class="hero-demo-next" id="btn-hero-demo-next">换一个词 ↻</button>
+            </div>
+          </div>
 
-        <div data-page-node-id="k31qYfmTOIx2mn4BebFf8z" class="btn-row">
-          <button data-page-node-id="yIkoVLsVk11dHRzLV1Tkex" class="btn btn-primary" id="btn-login"><!--pnid:IrAut0Ugm988AabtwVX3vb-->登录</button>
-          <button data-page-node-id="8Nyz8dUo6qsNWOdbFKfocR" class="btn btn-secondary" id="btn-goto-register"><!--pnid:LmixTaP9aWE4RbsRxiY393-->注册</button>
+          <div class="hero-pills">
+            <span class="hero-pill">📚 艾宾浩斯翻卡</span>
+            <span class="hero-pill">📝 真题抽卡错题本</span>
+            <span class="hero-pill">🀄 语法翻译拆解</span>
+            <span class="hero-pill">⚡ 60 秒极速冲刺</span>
+          </div>
+
+          <div class="hero-evo">
+            <span>进化路线：</span>
+            <span>🥚 破壳蛋</span> → <span>🐤 小鸡仔</span> → <span>🐓 战斗鸡</span> → <span>🔥 神鸡天降</span> → <span>🏆 鸡神</span>
+          </div>
         </div>
-        <button data-page-node-id="rrYQ4SidAY27YhI16d8kIC" class="link" id="btn-goto-admin"><!--pnid:fKtWYpY1c8Q83QMZRS2etb-->管理员登录</button>
-        <button data-page-node-id="ejgb4I0wHWUYb0PKxceFbp" class="link" id="btn-goto-user" style="display:none"><!--pnid:DHZHkCOXLfvpUERhFqkdZO-->返回普通登录</button>
+
+        <div data-page-node-id="1yTyo5naHYvO8DG9HBkdRU" class="card login-card">
+          <div data-page-node-id="0DHV7QHSNGRP27yvSItoIQ" class="title"><!--pnid:Lus5SKlBEWdeoaiRPhRCyU-->登录你的账号</div>
+          <div data-page-node-id="Q7gnUF5lPt3I2xGgqnXf3c" class="subtitle"><!--pnid:yXoQoxisjI0e7SzspTJlvH-->欢迎回来，战鸡已就位，请登录继续冲刺</div>
+
+          <div data-page-node-id="68DQSPJOs6fMftokrZlb7o" class="field-label"><!--pnid:f8aEmjsOHN0Y23lb4iv7Lq-->账号</div>
+          <input data-page-node-id="ougUouPeCi3ihNVLAArCLz" autocomplete="username" class="input" id="login-account" placeholder="请输入账号" type="text">
+
+          <div data-page-node-id="FnWrmqGpkUAJDOD2VOklwL" class="field-label"><!--pnid:bt9ltcIMGoglrw3epPe3sz-->密码</div>
+          <div class="pw-wrap">
+            <input data-page-node-id="QIiEWXzma3X5xC2IchsPUG" autocomplete="current-password" class="input" id="login-password" placeholder="请输入密码" type="password">
+            <button type="button" class="pw-toggle" data-target="login-password" aria-label="显示或隐藏密码">👁</button>
+          </div>
+
+          <div data-page-node-id="66v6fzkC08YNS0zyExpsLR" class="form-error" id="login-error"></div>
+
+          <div data-page-node-id="k31qYfmTOIx2mn4BebFf8z" class="btn-row">
+            <button data-page-node-id="yIkoVLsVk11dHRzLV1Tkex" class="btn btn-primary" id="btn-login"><!--pnid:IrAut0Ugm988AabtwVX3vb-->登录</button>
+            <button data-page-node-id="8Nyz8dUo6qsNWOdbFKfocR" class="btn btn-secondary" id="btn-goto-register"><!--pnid:LmixTaP9aWE4RbsRxiY393-->注册</button>
+          </div>
+          <button type="button" class="btn btn-guest" id="btn-guest-demo">🎮 游客免注册试玩（直接进训练营）</button>
+          <button data-page-node-id="rrYQ4SidAY27YhI16d8kIC" class="link" id="btn-goto-admin"><!--pnid:fKtWYpY1c8Q83QMZRS2etb-->管理员登录</button>
+          <button data-page-node-id="ejgb4I0wHWUYb0PKxceFbp" class="link" id="btn-goto-user" style="display:none"><!--pnid:DHZHkCOXLfvpUERhFqkdZO-->返回普通登录</button>
+        </div>
       </div>
+
+      <footer class="site-footer">鸡界四级冲刺营 · 支持本地存档导出与 CloudBase 云端同步 · 手机/桌面自适应</footer>
     </section>
 
     <!--pnid:guuiI7Lx8Zqutqa5Z9GizH--><!-- ② 注册界面 -->
@@ -646,6 +985,18 @@
       <div data-page-node-id="EDIRO42cQflowqjmzkBn50" class="kb-userbar">
         <span data-page-node-id="mZ4XDJVsx7LQX9yCKzhUPG" class="kb-username" id="kb-username"></span>
         <button data-page-node-id="AzrHXHvJGgzvEM8B3R0Vzi" class="kb-logout" id="btn-logout"><!--pnid:F8SGwi9ePw2SKZbbjoWPID-->注销登录</button>
+      </div>
+      <div class="kb-status-banner" id="kb-status-banner">
+        <div class="kb-status-left">
+          <div class="chicken-svg-box" id="kb-chicken-svg" style="width:48px;height:48px"></div>
+          <div>
+            <div class="kb-status-title" id="kb-status-title">🐤 小鸡仔 · Lv.1</div>
+            <div class="kb-status-sub" id="kb-status-sub">🍗 0 个鸡腿 · 今日已抽 0 词</div>
+          </div>
+        </div>
+        <div class="kb-status-right">
+          <button type="button" class="kb-logout" id="btn-kb-register" style="display:none">注册正式账号</button>
+        </div>
       </div>
       <div data-page-node-id="wAO6efdArYRTnGF44tlXCi" class="kb-title"><!--pnid:CIUPikNab8gboPIOsstn7A-->选择你的训练区块</div>
       <div data-page-node-id="Ks6p3cylneAQq1Yqr8G1v1" class="kb-subtitle"><!--pnid:isw8AJinx3VvS90eq2jpFg-->四个区块，四种鸡术，挑一个开始今天的冲刺</div>
@@ -724,6 +1075,9 @@
 
       <div data-page-node-id="fdjshf9AQBBrITokwCA5ar" class="mystery-card">
         <div data-page-node-id="mpMxGov4rkZilWiD3f7MTy" class="mystery-card-title"><!--pnid:pCzrUVChs3hYLzH6iHF13U-->🎮 战鸡状态</div>
+        <div class="chicken-mascot-wrap">
+          <div class="chicken-svg-box" id="chicken-svg"></div>
+        </div>
         <div data-page-node-id="4skUKTxNGmAOM0lYdJcNOV" class="chicken-info" id="chicken-info"></div>
         <div data-page-node-id="0of8bCqNhvxpAETQdTFzqT" class="chicken-sub"><!--pnid:SYIQTcC3Iq5yRXbxecrtKx-->当前鸡腿：<span data-page-node-id="DCnNmS6ahGWFHZE2X15Ruh" id="chicken-legs"><!--pnid:tUsf03j1et7cWxtP7eWP7x-->0</span><!--pnid:QwPWSYENWJKSfSVYzyv4uv--> 个（通过每日任务获取）</div>
         <div data-page-node-id="XR1Y2ehMBrcMVRTo0cUAMK" class="mystery-bar"><div data-page-node-id="ABRuAq5ijWMr74GuQ4bhZ6" class="mystery-bar-fill" id="chicken-exp"></div></div>
@@ -733,7 +1087,7 @@
       </div>
 
       <div data-page-node-id="qKaGsgCXqQEiTykFAr1Mn1" class="mystery-card">
-        <div data-page-node-id="z8QEmgG7M2S7khgpmuHAiG" class="mystery-card-title"><!--pnid:G7JP8jJm1E0fCcS3Uc6dF2-->🎴 单词卡 · 点一下翻面</div>
+        <div data-page-node-id="z8QEmgG7M2S7khgpmuHAiG" class="mystery-card-title"><!--pnid:G7JP8jJm1E0fCcS3Uc6dF2-->🎴 单词卡 · 点一下翻面 <span class="combo-badge" id="word-combo" style="display:none">🔥 连击 x0</span></div>
         <div data-page-node-id="jw2piOeQUBexe08TeyswJV" class="word-card" id="word-card">
           <div data-page-node-id="il1E5PYMcoKUJsnrIZH3E6" class="word-en"><!--pnid:HtY26u9TTUICE7oUnm8SdD-->？</div>
           <div data-page-node-id="2YOYSCZhIg5VMYu54spv6Z" class="word-hint"><!--pnid:7qPdvjsFIHmKwidlWSEdkP-->点击下方按钮抽取一个四级高频词</div>
@@ -842,27 +1196,36 @@
       </div>
     </section>
 
-    <!--pnid:SJHVrCeQCxeq5l75foKazE--><!-- ⑨ 飞升鸡斗台（未开放） -->
+    <!--pnid:SJHVrCeQCxeq5l75foKazE--><!-- ⑨ 飞升鸡斗台（60秒极速冲刺抢先版） -->
     <section data-page-node-id="pCAGuagk3Dnd3HhldryYZT" class="screen mystery-screen" id="screen-ascent">
       <div data-page-node-id="c1x2hrkyWeOkcadyobZLAZ" class="kb-userbar">
         <span data-page-node-id="THtGMtzgUnqa8LIN3laJcX" class="kb-username"><!--pnid:QV2q9wDRjv6GdVMc8yWkDr-->飞升鸡斗台</span>
         <button data-page-node-id="WExk48Q85lxSkLvCTFvpr1" class="kb-logout" id="btn-ascent-back"><!--pnid:t9AlHxGCsoEi7LP1TKjeMp-->返回选择</button>
       </div>
       <div data-page-node-id="dtKBIgCj2P5x53UPI1BV6N" class="kb-title mystery-title"><!--pnid:s1dfFQsT3JI13i7Bd0n6My-->🐔 飞升鸡斗台</div>
-      <div data-page-node-id="ibUUw08ep8HEz9rxzcWTcR" class="kb-subtitle"><!--pnid:UY8T0HQp4nziPybsEHa7Ku-->小鸡飞升，在此一战</div>
+      <div data-page-node-id="ibUUw08ep8HEz9rxzcWTcR" class="kb-subtitle"><!--pnid:UY8T0HQp4nziPybsEHa7Ku-->联网 PVP 施工中，先来「60 秒极速单词冲刺」热热身！</div>
+
+      <div class="mystery-card">
+        <div class="mystery-card-title">⚡ 60 秒极速单词冲刺（抢先体验版）</div>
+        <div class="blitz-hud">
+          <span>⏱ 剩余：<strong id="blitz-time">60</strong>s</span>
+          <span>🔥 连击：<strong id="blitz-combo">0</strong></span>
+          <span>🏆 得分：<strong id="blitz-score">0</strong>（最高 <span id="blitz-best">0</span>）</span>
+        </div>
+        <div class="blitz-word" id="blitz-word">准备好了吗？</div>
+        <div class="blitz-ph" id="blitz-ph">点击「开始 60 秒冲刺」，得分 ≥ 80 分奖励 🍗 1 个鸡腿！</div>
+        <div class="blitz-opts" id="blitz-opts"></div>
+        <button type="button" class="btn btn-primary btn-full" id="btn-blitz-start">🚀 开始 60 秒冲刺</button>
+        <div class="mystery-result" id="blitz-msg"></div>
+      </div>
 
       <div data-page-node-id="4Ng7jZHa1gGIPKeIiorPbE" class="mystery-card ascent-card">
         <div data-page-node-id="p2RLZsfNdUXNTsIkDwtrPr" class="ascent-emoji"><!--pnid:kAMj68zKLiuffUcI0DGsga-->🚧🐔🚧</div>
-        <div data-page-node-id="HoNXnckBMUExpkx8sU4351" class="ascent-title"><!--pnid:PyyObmPx5UAvCNd7W3pb6C-->功能暂未开放</div>
+        <div data-page-node-id="HoNXnckBMUExpkx8sU4351" class="ascent-title"><!--pnid:PyyObmPx5UAvCNd7W3pb6C-->联网排位赛施工中</div>
         <div data-page-node-id="YW2tLIBelwiZPLCrY7fXnn" class="ascent-desc"><!--pnid:h9GFX38em9PrEdd93Gk5IR-->
-          飞升鸡斗台正在加紧施工中：<br data-page-node-id="S6tG24vc2vTWQiz8CvHZpV"><!--pnid:68HPTxwFW9qp5jluUJwBpa-->
-          考场还没布置，监考鸡还没上岗，<br data-page-node-id="VShUC5AuIFnj881aNFZuvF"><!--pnid:2k29Bh7Yd9cwwby1VsMClC-->
-          连开考鸡鸣都还在彩排。<br data-page-node-id="hcZKyVxKlgWgQP4GLZ00uf"><br data-page-node-id="OKwJALqmLm38epLm24oZmU"><!--pnid:h2VcowxAqWfiBz4JpoYjlg-->
-          预计开放时间：等鸡吃完再说。<br data-page-node-id="LHc2NxeWKb60HkmrHAY8f1"><!--pnid:9jqZPWjOFsIM4k7jnNabLm-->
-          建议你先回去背背单词、攒攒鸡腿，<br data-page-node-id="MXc4G4zge2GzytfjhUHuLE"><!--pnid:RF40ZOvcaBdZ78duwxKRX2-->
-          到时候，我们考场上见！🐔
+          全服战鸡排位考场正在加紧搭建中，先用上面的极速冲刺刷高分、攒鸡腿吧！
         </div>
-        <button data-page-node-id="9GvkUpfGVTFdTDWcpbRAAs" class="btn btn-primary btn-full" id="btn-ascent-close"><!--pnid:9zThb6SZIlGM7ND85eh8Fv-->行吧，先回撤</button>
+        <button data-page-node-id="9GvkUpfGVTFdTDWcpbRAAs" class="btn btn-secondary btn-full" id="btn-ascent-close"><!--pnid:9zThb6SZIlGM7ND85eh8Fv-->返回训练营</button>
       </div>
     </section>
 
@@ -914,9 +1277,49 @@
     ascent: document.getElementById('screen-ascent'),
   };
   let currentUser = '';
+  function renderChickenSvg(lv) {
+    const tier = Math.min(4, Math.floor(((lv || 1) - 1) / 20));
+    const bodyColors = ['#FDE68A', '#FCD34D', '#FDBA74', '#FCA5A5', '#DDD6FE'];
+    const strokeColors = ['#F59E0B', '#D97706', '#EA580C', '#DC2626', '#7C3AED'];
+    const body = bodyColors[tier];
+    const stroke = strokeColors[tier];
+    const crown = lv >= 21
+      ? '<polygon points="28,15 34,6 40,14 46,6 52,15" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>'
+      : '<path d="M33 17c2-7 8-7 10 0 4-4 9-1 7 5-3 2-12 2-17-5z" fill="#EF4444"/>';
+    const aura = lv >= 61
+      ? '<circle cx="40" cy="43" r="28" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="4 4"/>'
+      : '';
+    return (
+      '<svg viewBox="0 0 80 80" width="60" height="60" xmlns="http://www.w3.org/2000/svg">' +
+      aura +
+      '<ellipse cx="40" cy="68" rx="18" ry="5" fill="#E2E8F0"/>' +
+      crown +
+      '<circle cx="40" cy="44" r="21" fill="' + body + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<ellipse cx="26" cy="46" rx="6" ry="9" fill="' + body + '" stroke="' + stroke + '" stroke-width="1.5" transform="rotate(-15 26 46)"/>' +
+      '<ellipse cx="54" cy="46" rx="6" ry="9" fill="' + body + '" stroke="' + stroke + '" stroke-width="1.5" transform="rotate(15 54 46)"/>' +
+      '<circle cx="33" cy="39" r="3" fill="#0F172A"/><circle cx="47" cy="39" r="3" fill="#0F172A"/>' +
+      '<circle cx="34" cy="38" r="1" fill="#fff"/><circle cx="48" cy="38" r="1" fill="#fff"/>' +
+      '<polygon points="40,42 35,48 45,48" fill="#F97316"/>' +
+      '<circle cx="28" cy="44" r="3" fill="#FCA5A5" opacity="0.6"/><circle cx="52" cy="44" r="3" fill="#FCA5A5" opacity="0.6"/>' +
+      '</svg>'
+    );
+  }
+  function updateKbBanner() {
+    const d = getCurData();
+    const svgBox = document.getElementById('kb-chicken-svg');
+    const titleEl = document.getElementById('kb-status-title');
+    const subEl = document.getElementById('kb-status-sub');
+    const regBtn = document.getElementById('btn-kb-register');
+    if (svgBox) svgBox.innerHTML = renderChickenSvg(d.chickenLv);
+    if (titleEl) titleEl.textContent = titleFor(d.chickenLv) + ' · Lv.' + d.chickenLv;
+    if (subEl) subEl.textContent = '🍗 ' + d.legs + ' 个鸡腿 · 今日已抽 ' + d.daily.drawCount + ' 次' + (currentUser === 'guest' ? ' · 游客本地体验中' : '');
+    if (regBtn) regBtn.style.display = currentUser === 'guest' ? '' : 'none';
+  }
   function show(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
     screens[name].classList.add('active');
+    if (name === 'kb') updateKbBanner();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   // ---------- CloudBase 云端数据层 ----------
@@ -1164,6 +1567,59 @@
     currentUser = account;
     document.getElementById('kb-username').textContent = account;
     show('kb');
+  });
+
+  // ---------- 首页互动试玩卡 + 密码切换 + 游客模式 ----------
+  const HERO_DEMO_WORDS = [
+    { w: 'resilient', ph: '/rɪˈzɪliənt/', cn: 'adj. 有韧性的；能迅速恢复的（四级阅读高频）', eg: 'She remained resilient despite repeated setbacks.' },
+    { w: 'inevitable', ph: '/ɪnˈevɪtəbl/', cn: 'adj. 不可避免的；必然发生的', eg: 'Change is an inevitable part of growing up.' },
+    { w: 'acknowledge', ph: '/əkˈnɒlɪdʒ/', cn: 'v. 承认；感谢（写作开头常用 It is widely acknowledged...）', eg: 'It is widely acknowledged that reading expands our horizons.' }
+  ];
+  let heroDemoIdx = 0;
+  let heroDemoFlipped = false;
+  function renderHeroDemo() {
+    const item = HERO_DEMO_WORDS[heroDemoIdx];
+    document.getElementById('hero-demo-idx').textContent = (heroDemoIdx + 1) + ' / ' + HERO_DEMO_WORDS.length;
+    document.getElementById('hero-demo-word').textContent = item.w;
+    document.getElementById('hero-demo-ph').textContent = item.ph;
+    const cnEl = document.getElementById('hero-demo-cn');
+    const tipEl = document.getElementById('hero-demo-tip');
+    if (heroDemoFlipped) {
+      cnEl.innerHTML = '<strong>' + item.cn + '</strong><br><span style="color:#6B7280;font-size:13px">' + item.eg + '</span>';
+      tipEl.textContent = '再点一下收起释义';
+    } else {
+      cnEl.textContent = '点击卡片查看四级高频释义与真题例句 →';
+      tipEl.textContent = '艾宾浩斯记忆曲线驱动';
+    }
+  }
+  document.getElementById('hero-demo-card').addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'btn-hero-demo-next') return;
+    heroDemoFlipped = !heroDemoFlipped;
+    renderHeroDemo();
+  });
+  document.getElementById('btn-hero-demo-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    heroDemoIdx = (heroDemoIdx + 1) % HERO_DEMO_WORDS.length;
+    heroDemoFlipped = false;
+    renderHeroDemo();
+  });
+  document.querySelectorAll('.pw-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.getAttribute('data-target'));
+      if (!inp) return;
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      btn.textContent = isPw ? '🙈' : '👁';
+    });
+  });
+  document.getElementById('btn-guest-demo').addEventListener('click', () => {
+    currentUser = 'guest';
+    document.getElementById('kb-username').textContent = '游客战鸡（试玩）';
+    show('kb');
+  });
+  document.getElementById('btn-kb-register').addEventListener('click', () => {
+    clearError('reg-error');
+    show('register');
   });
 
   // ---------- 管理员后台 ----------
@@ -5231,6 +5687,8 @@
 
   function updateChicken() {
     const d = getCurData();
+    const svgWrap = document.getElementById('chicken-svg');
+    if (svgWrap) svgWrap.innerHTML = renderChickenSvg(d.chickenLv);
     document.getElementById('chicken-info').textContent = titleFor(d.chickenLv) + '  ·  Lv.' + d.chickenLv;
     const need = expNeed(d.chickenLv);
     document.getElementById('chicken-exp').style.width = Math.min(100, d.chickenExp / need * 100) + '%';
@@ -5244,6 +5702,12 @@
     if (d.legs <= 0) {
       msg.textContent = '鸡腿不够啦！先去完成每日任务赚鸡腿吧。';
       return;
+    }
+    const svgWrap = document.getElementById('chicken-svg');
+    if (svgWrap) {
+      svgWrap.classList.remove('jump');
+      void svgWrap.offsetWidth;
+      svgWrap.classList.add('jump');
     }
     d.legs -= 1;
     d.chickenExp += 10;
@@ -5463,13 +5927,29 @@
     drawNext();
   });
 
+  let wordCombo = 0;
+  function updateComboBadge() {
+    const el = document.getElementById('word-combo');
+    if (!el) return;
+    if (wordCombo >= 2) {
+      el.style.display = 'inline-flex';
+      el.textContent = '🔥 连击 x' + wordCombo;
+    } else {
+      el.style.display = 'none';
+    }
+  }
+
   document.getElementById('btn-word-know').addEventListener('click', function () {
     if (wordIndex < 0) { document.getElementById('chicken-result').textContent = '先抽一个单词吧！'; return; }
+    wordCombo += 1;
+    updateComboBadge();
     drawNext(true);
   });
 
   document.getElementById('btn-word-vague').addEventListener('click', function () {
     if (wordIndex < 0) { document.getElementById('chicken-result').textContent = '先抽一个单词吧！'; return; }
+    wordCombo = 0;
+    updateComboBadge();
     const name = WORDS[wordIndex].w;
     drawNext(false);
     document.getElementById('chicken-result').textContent = '📕 已把「' + name + '」收进生词本，稍后会再考你一次。';
@@ -5871,10 +6351,109 @@
 
   document.getElementById('btn-secret-back').addEventListener('click', () => show('kb'));
 
-  // ---------- 飞升鸡斗台（未开放） ----------
-  document.getElementById('btn-ascent').addEventListener('click', () => show('ascent'));
-  document.getElementById('btn-ascent-back').addEventListener('click', () => show('kb'));
-  document.getElementById('btn-ascent-close').addEventListener('click', () => show('kb'));
+  // ---------- 飞升鸡斗台（60秒极速冲刺抢先版） ----------
+  const BLITZ_BEST_KEY = 'kb_blitz_best';
+  let blitzTimer = null;
+  let blitzLeft = 60;
+  let blitzScore = 0;
+  let blitzCombo = 0;
+  let blitzRunning = false;
+  let blitzLocked = false;
+
+  function getBlitzBest() {
+    return parseInt(localStorage.getItem(BLITZ_BEST_KEY) || '0', 10) || 0;
+  }
+  function updateBlitzHud() {
+    document.getElementById('blitz-time').textContent = blitzLeft;
+    document.getElementById('blitz-combo').textContent = blitzCombo;
+    document.getElementById('blitz-score').textContent = blitzScore;
+    document.getElementById('blitz-best').textContent = getBlitzBest();
+  }
+  function nextBlitzRound() {
+    if (!blitzRunning || !WORDS.length) return;
+    blitzLocked = false;
+    const ansIdx = Math.floor(Math.random() * WORDS.length);
+    const target = WORDS[ansIdx];
+    const pool = [target];
+    while (pool.length < 4 && WORDS.length >= 4) {
+      const cand = WORDS[Math.floor(Math.random() * WORDS.length)];
+      if (!pool.some(x => x.w === cand.w)) pool.push(cand);
+    }
+    pool.sort(() => Math.random() - 0.5);
+    document.getElementById('blitz-word').textContent = target.w;
+    document.getElementById('blitz-ph').textContent = target.pos || '四级高频词';
+    const box = document.getElementById('blitz-opts');
+    box.innerHTML = '';
+    pool.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'blitz-opt';
+      btn.textContent = item.cn;
+      btn.addEventListener('click', () => {
+        if (!blitzRunning || blitzLocked) return;
+        blitzLocked = true;
+        if (item.w === target.w) {
+          btn.classList.add('ok');
+          blitzCombo += 1;
+          blitzScore += 10 + Math.min(20, (blitzCombo - 1) * 5);
+        } else {
+          btn.classList.add('bad');
+          blitzCombo = 0;
+          Array.from(box.children).forEach(c => {
+            if (c.textContent === target.cn) c.classList.add('ok');
+          });
+        }
+        updateBlitzHud();
+        setTimeout(() => { if (blitzRunning) nextBlitzRound(); }, 350);
+      });
+      box.appendChild(btn);
+    });
+  }
+  function stopBlitz(finished) {
+    clearInterval(blitzTimer);
+    blitzTimer = null;
+    blitzRunning = false;
+    document.getElementById('btn-blitz-start').disabled = false;
+    document.getElementById('btn-blitz-start').textContent = '🔄 再来一局 60 秒冲刺';
+    if (finished) {
+      const best = Math.max(getBlitzBest(), blitzScore);
+      localStorage.setItem(BLITZ_BEST_KEY, String(best));
+      updateBlitzHud();
+      const msg = document.getElementById('blitz-msg');
+      if (blitzScore >= 80) {
+        const d = getCurData();
+        d.legs += 1;
+        saveCurData(d);
+        msg.textContent = '🎉 冲刺结束！总分 ' + blitzScore + '，达成 80+ 分奖励 🍗 1 个鸡腿！';
+      } else {
+        msg.textContent = '⏱ 时间到！总分 ' + blitzScore + '（达到 80 分即可获赠 🍗 1 个鸡腿）。';
+      }
+    }
+  }
+  document.getElementById('btn-blitz-start').addEventListener('click', () => {
+    clearInterval(blitzTimer);
+    blitzLeft = 60;
+    blitzScore = 0;
+    blitzCombo = 0;
+    blitzRunning = true;
+    document.getElementById('blitz-msg').textContent = '';
+    document.getElementById('btn-blitz-start').disabled = true;
+    document.getElementById('btn-blitz-start').textContent = '⚡ 冲刺进行中...';
+    updateBlitzHud();
+    nextBlitzRound();
+    blitzTimer = setInterval(() => {
+      blitzLeft -= 1;
+      updateBlitzHud();
+      if (blitzLeft <= 0) stopBlitz(true);
+    }, 1000);
+  });
+
+  document.getElementById('btn-ascent').addEventListener('click', () => {
+    updateBlitzHud();
+    show('ascent');
+  });
+  document.getElementById('btn-ascent-back').addEventListener('click', () => { stopBlitz(false); show('kb'); });
+  document.getElementById('btn-ascent-close').addEventListener('click', () => { stopBlitz(false); show('kb'); });
 
   // ---------- Enter 键提交 ----------
   document.getElementById('login-password').addEventListener('keydown', e => {
@@ -5883,15 +6462,6 @@
   document.getElementById('reg-confirm').addEventListener('keydown', e => {
     if (e.key === 'Enter') document.getElementById('btn-register').click();
   });
-
-  // ---------- 视口自适应缩放 ----------
-  function fit() {
-    const vp = document.getElementById('viewport');
-    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 800, 1);
-    vp.style.transform = 'scale(' + scale + ')';
-  }
-  window.addEventListener('resize', fit);
-  fit();
 </script>
 </body>
 </html>
