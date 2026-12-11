@@ -955,7 +955,7 @@
         </div>
       </div>
 
-      <footer class="site-footer">鸡界四级冲刺营 · 支持本地存档导出与 CloudBase 云端同步 · 手机/桌面自适应</footer>
+      <footer class="site-footer">鸡界四级冲刺营 · 本地存档模式（支持存档导出/导入） · 手机/桌面自适应</footer>
     </section>
 
     <!--pnid:guuiI7Lx8Zqutqa5Z9GizH--><!-- ② 注册界面 -->
@@ -1351,7 +1351,10 @@
   }
 
   let cdb = null;
-  if (typeof cloudbase !== 'undefined') {
+  // 默认纯本地模式：不再自动初始化腾讯云 CloudBase，站点退化为 localStorage 单机版。
+  // 若将来要重新启用云同步，把 USE_CLOUDBASE 改为 true 即可复用下方 CloudBase 初始化与 pull/push 逻辑。
+  const USE_CLOUDBASE = false;
+  if (USE_CLOUDBASE && typeof cloudbase !== 'undefined') {
     try {
       const app = cloudbase.init({ env: CLOUDBASE_ENV });
       cdb = app.database();
